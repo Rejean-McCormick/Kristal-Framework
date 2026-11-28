@@ -1,6 +1,13 @@
 <!-- kOA Doc Server · Docs IA · lot 01 · source datée, non-certifiante -->
 # Documentation IA — Kristal Framework
 
+<!-- kOA-multilingual-resume-20261128:begin -->
+## Multilingual production — resume first (2026-11-28)
+
+Read the [dated production resume guide](REPRISE_PRODUCTION_MULTILINGUE_2026-11-28.md) **before any language or article work**. It records the native entry points, Spek registry-first workflow, Agriculture FR/EN private evidence and remaining gaps. Older status notes are historical; current owner contracts prevail. Reuse before developing; verify the actual gap. No automatic admission, activation or publication.
+<!-- kOA-multilingual-resume-20261128:end -->
+
+
 **Périmètre :** Norme sémantique Kristal : contrats v6–v10 préservés et projet v11 `11.0.0-draft.4` pour identités canoniques et lexiques séparés.
 
 **Origine :** snapshot local documenté (20 novembre 2026, ou archive complémentaire). Les chemins et versions actifs sont à vérifier sur le poste avant toute modification.

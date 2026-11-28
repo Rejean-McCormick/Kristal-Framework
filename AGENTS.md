@@ -1,5 +1,12 @@
 # Agent navigation — Kristal Framework
 
+<!-- kOA-multilingual-resume-20261128:begin -->
+## Multilingual production — resume first (2026-11-28)
+
+Read the [dated production resume guide](docs/ai/REPRISE_PRODUCTION_MULTILINGUE_2026-11-28.md) **before any language or article work**. It records the native entry points, Spek registry-first workflow, Agriculture FR/EN private evidence and remaining gaps. Older status notes are historical; current owner contracts prevail. Reuse before developing; verify the actual gap. No automatic admission, activation or publication.
+<!-- kOA-multilingual-resume-20261128:end -->
+
+
 Ce fichier ajoute des consignes de navigation. Il ne remplace aucun contrat ni preuve propriétaire.
 
 ## Avant de modifier quoi que ce soit
