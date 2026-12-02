@@ -8,3 +8,11 @@
 *.mjs text eol=lf
 *.toml text eol=lf
 VERSION text eol=lf
+
+# BEGIN GITSINK OVERLAY 9.1
+*.pyw text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+# END GITSINK OVERLAY 9.1
