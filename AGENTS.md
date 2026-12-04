@@ -28,3 +28,8 @@ Ce fichier ajoute des consignes de navigation. Il ne remplace aucun contrat ni p
 - `python tools/v11/validate_v11.py`
 
 Les règles historiques et consignes de portée plus étroite du dépôt priment sur cet index généré.
+
+
+<!-- c3-foundations-final-20261204 -->
+## C3 foundation handoff
+Read `docs/ai/C3_FOUNDATIONS_HANDOFF.md` before cross-component changes. The canonical ecosystem constitution is in Kristal Framework `docs/ai/KRISTAL_ECOSYSTEM_AI_INSTRUCTIONS.md`. Owner adoption and native version-specific contracts remain authoritative. Conversation numbers are not historical software trust-gate names.
