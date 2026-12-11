@@ -199,3 +199,13 @@ kOA Ecosystem
 ```
 
 and encoded in TCK vectors before `9.0.0` final.
+
+<!-- operations-documentary-03-20261211:begin -->
+## 16. Candidate owner recovery artifact use case (2026-12-11; not a v9 finalization change)
+
+Organizational and operational knowledge is a useful domain for testing the existing polymorphic boundary. The Framework constitution leaves application-specific recovery semantics with Orgo and Konnaxion. The descriptive Arketype usage design `organisation-operations` is not a native logical contract, an identity namespace or an adopted Standard version.
+
+Reuse first: [Logical Artifacts](05_LOGICAL_ARTIFACTS.md), [State Snapshots](06_STATE_SNAPSHOTS.md), [pinned references](13_FEDERATION_SHARDS_AND_REFERENCES.md), [native blob materialization](18_REFERENCE_PROFILES.md) and [confidentiality](16_SECURITY_AND_CONFIDENTIALITY.md). Investigate two candidates under the exact version adopted by each owner: (A) a private exact reference to an owner-defined immutable recovery artifact; (B) a private owner-defined logical artifact whose native payload can be reconstructed losslessly through a supported materialization profile. A physical blob digest is not a logical commitment; a native blob descriptor alone does not define the recovery logical contract. Neither candidate is admitted by this note. Do not reinterpret v6/v7/v8/v9 or v11 fields to make it fit; demonstrate availability and loss explicitly when projecting to older versions. No new cryptography, Standard version, profile identifier, pin or TCK result.
+
+Open questions: can the currently adopted versions carry the required owner identity, exact reference, protected commitments, declared coverage and versioned domain contract without loss? Can unauthorized discovery of sensitive metadata be prevented? How are physical encryption, byte integrity, logical identity, retention and independently demonstrated reconstruction distinguished? Owners must specify recovery completeness and restore authorization outside the Framework. Prefer the existing contract if actual schemas and vectors demonstrate coverage; otherwise propose a separate versioned domain/extension contract with compatibility and negative vectors. A generic Framework conformance result cannot qualify business/database restore.
+<!-- operations-documentary-03-20261211:end -->

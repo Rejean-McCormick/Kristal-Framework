@@ -44,3 +44,9 @@ Read the [dated production resume guide](REPRISE_PRODUCTION_MULTILINGUE_2026-11-
 ## Procédure opérationnelle proposée (lot 04)
 
 - [`OPERATIONS.md`](OPERATIONS.md) — parcours concret et points de contrôle à vérifier avant tout effet.
+
+<!-- operations-documentary-03-20261211:begin -->
+## Organisation-operations — candidate review route (2026-12-11)
+
+Read [24_OPEN_QUESTIONS.md](../24_OPEN_QUESTIONS.md). Reuse pinned logical contracts and confidentiality rules first; no new Framework version or recovery semantics are adopted. This is a documentary design, not an adopted contract or new qualified capability.
+<!-- operations-documentary-03-20261211:end -->
