@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Experimental private documentary companion 0.1",
+  "type": "object",
+  "required": ["format", "state", "publication_authorized", "canonical_admission", "independent_qualification", "records"],
+  "additionalProperties": false,
+  "properties": {
+    "format": {"const": "kristal.experimental.documentary-companion/0.1"},
+    "state": {"const": "PRIVATE_CANDIDATES_ONLY"},
+    "publication_authorized": {"const": false},
+    "canonical_admission": {"const": false},
+    "independent_qualification": {"const": "NOT_ESTABLISHED"},
+    "records": {"type": "array", "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ordinal", "proposal_sha256", "proposal", "source_sha256", "projection", "descriptor", "graph", "reserve_reason"],
+      "properties": {
+        "ordinal": {"type": "integer", "minimum": 0},
+        "proposal_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "proposal": {"type": "object"},
+        "source_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+        "projection": {"enum": ["GRAPH_CANDIDATE", "COMPANION_ONLY", "UNVERIFIED_INPUT"]},
+        "descriptor": {"type": ["object", "null"]},
+        "graph": {"type": ["object", "null"], "properties": {"KA": {"type": "string", "pattern": "^KA[1-9][0-9]*$"}, "KS": {"type": "string", "pattern": "^KS[1-9][0-9]*$"}}, "required": ["KA", "KS"], "additionalProperties": false},
+        "reserve_reason": {"type": ["string", "null"]}
+      }
+    }}
+  }
+}

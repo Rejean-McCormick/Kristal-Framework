@@ -33,3 +33,7 @@ Les règles historiques et consignes de portée plus étroite du dépôt priment
 <!-- c3-foundations-final-20261204 -->
 ## C3 foundation handoff
 Read `docs/ai/C3_FOUNDATIONS_HANDOFF.md` before cross-component changes. The canonical ecosystem constitution is in Kristal Framework `docs/ai/KRISTAL_ECOSYSTEM_AI_INSTRUCTIONS.md`. Owner adoption and native version-specific contracts remain authoritative. Conversation numbers are not historical software trust-gate names.
+
+## Documentary projection — 2026-12-28
+
+[docs/EXPERIMENTAL_DOCUMENTARY_COMPANION_0_1.md](docs/EXPERIMENTAL_DOCUMENTARY_COMPANION_0_1.md). Read the opt-in documentary companion contract before documentary representation changes. Existing V11 graph schema and pins remain authoritative.
