@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kristal:github-reader-catalog:1.0",
+  "title": "Commit-pinned reader catalog candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "owner",
+    "audience",
+    "created_at",
+    "remote_checked",
+    "count",
+    "kristals",
+    "catalog_digest"
+  ],
+  "properties": {
+    "format": {
+      "const": "kristal.github-reader-catalog/1.0"
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
+    },
+    "audience": {
+      "enum": [
+        "public",
+        "local-private"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "remote_checked": {
+      "type": "boolean"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "kristals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "slug",
+          "title",
+          "repository",
+          "visibility",
+          "commit",
+          "tree",
+          "state_ref",
+          "surface_digest",
+          "entrypoint",
+          "entrypoint_sha256",
+          "categories"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "repository": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9][A-Za-z0-9-]*$"
+          },
+          "visibility": {
+            "enum": [
+              "private",
+              "public"
+            ]
+          },
+          "commit": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "tree": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "state_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "surface_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "entrypoint": {
+            "type": "string",
+            "pattern": "^kristals/[a-z0-9][a-z0-9-]*/(AI_START_HERE|README)\\.md$"
+          },
+          "entrypoint_sha256": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "categories": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]*$"
+            }
+          }
+        }
+      }
+    },
+    "catalog_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "audience": {
+            "const": "public"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "remote_checked": {
+            "const": true
+          },
+          "kristals": {
+            "items": {
+              "properties": {
+                "visibility": {
+                  "const": "public"
+                },
+                "entrypoint": {
+                  "pattern": "^kristals/[a-z0-9][a-z0-9-]*/AI_START_HERE\\.md$"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "audience": {
+            "const": "local-private"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "remote_checked": {
+            "const": false
+          }
+        }
+      }
+    }
+  ]
+}

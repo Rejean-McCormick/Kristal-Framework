@@ -1,0 +1,69 @@
+{
+  "format": "kristal.github-publication-continuity/1.0",
+  "repository": null,
+  "slug": "demo-v9-small",
+  "state_ref": "urn:kristal:state:demo-v9-small",
+  "previous": {
+    "commit": null,
+    "profile": "kristal.github-read-surface/1.0",
+    "surface_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "state_logical_commitment": {
+      "profile": "kristal.state-commitment/jcs-sha256-v1",
+      "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555"
+    },
+    "files": [
+      {
+        "path": "AI_START_HERE.md",
+        "role": "ai_entrypoint",
+        "size": 1,
+        "sha256": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+      },
+      {
+        "path": "README.md",
+        "role": "overview",
+        "size": 1,
+        "sha256": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+      }
+    ]
+  },
+  "candidate": {
+    "commit": null,
+    "profile": "kristal.github-read-surface/1.0",
+    "surface_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "state_logical_commitment": {
+      "profile": "kristal.state-commitment/jcs-sha256-v1",
+      "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555"
+    },
+    "files": [
+      {
+        "path": "AI_START_HERE.md",
+        "role": "ai_entrypoint",
+        "size": 1,
+        "sha256": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+      },
+      {
+        "path": "README.md",
+        "role": "overview",
+        "size": 1,
+        "sha256": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      {
+        "path": "docs/new.md",
+        "role": "documentation",
+        "size": 1,
+        "sha256": "sha256:4444444444444444444444444444444444444444444444444444444444444444"
+      }
+    ]
+  },
+  "changes": {
+    "added": [
+      "docs/new.md"
+    ],
+    "modified": [],
+    "retired": []
+  },
+  "status": "CONTINUITY_OK",
+  "requires_independent_authorization": false,
+  "qualification_established": false,
+  "publication_authorized": false
+}

@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kristal:github-publication-continuity:1.0",
+  "title": "Kristal GitHub publication surface continuity observation",
+  "description": "Additive candidate contract; observation only, never authority, qualification or owner policy adoption.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "repository",
+    "slug",
+    "state_ref",
+    "previous",
+    "candidate",
+    "changes",
+    "status",
+    "requires_independent_authorization",
+    "qualification_established",
+    "publication_authorized"
+  ],
+  "properties": {
+    "format": {
+      "const": "kristal.github-publication-continuity/1.0"
+    },
+    "repository": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+(?![\\s\\S])"
+        }
+      ]
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*(?![\\s\\S])"
+    },
+    "state_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "previous": {
+      "$ref": "#/$defs/endpoint"
+    },
+    "candidate": {
+      "$ref": "#/$defs/endpoint"
+    },
+    "changes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "added",
+        "modified",
+        "retired"
+      ],
+      "properties": {
+        "added": {
+          "$ref": "#/$defs/pathList"
+        },
+        "modified": {
+          "$ref": "#/$defs/pathList"
+        },
+        "retired": {
+          "$ref": "#/$defs/pathList"
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "UNCHANGED",
+        "CONTINUITY_OK",
+        "REVIEW_REQUIRED"
+      ]
+    },
+    "requires_independent_authorization": {
+      "type": "boolean"
+    },
+    "qualification_established": {
+      "const": false
+    },
+    "publication_authorized": {
+      "const": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "REVIEW_REQUIRED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "requires_independent_authorization": {
+            "const": true
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "requires_independent_authorization": {
+            "const": false
+          },
+          "changes": {
+            "properties": {
+              "retired": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "UNCHANGED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "changes": {
+            "properties": {
+              "added": {
+                "maxItems": 0
+              },
+              "modified": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "commit": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$",
+          "minLength": 40,
+          "maxLength": 40
+        }
+      ]
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*//)(?!.*[:\\\\])(?!.*[\\x00-\\x1f\\x7f])(?!.*?/$).+$"
+    },
+    "pathList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/path"
+      }
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "role",
+        "size",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "endpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "commit",
+        "profile",
+        "surface_digest",
+        "state_logical_commitment",
+        "files"
+      ],
+      "properties": {
+        "commit": {
+          "$ref": "#/$defs/commit"
+        },
+        "profile": {
+          "enum": [
+            "kristal.github-read-surface/1.0",
+            "kristal.github-private-read-surface/1.0"
+          ]
+        },
+        "surface_digest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "state_logical_commitment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "profile",
+            "digest"
+          ],
+          "properties": {
+            "profile": {
+              "type": "string",
+              "minLength": 1
+            },
+            "digest": {
+              "$ref": "#/$defs/sha256"
+            }
+          }
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/file"
+          }
+        }
+      }
+    }
+  }
+}

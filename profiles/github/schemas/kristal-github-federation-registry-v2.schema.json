@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kristal:github-federation-registry:2.0",
+  "title": "Private operational singleton route registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "owner",
+    "source_repository",
+    "source_revision",
+    "created_at",
+    "remote_checked",
+    "parent_registry_digest",
+    "repositories",
+    "registry_digest"
+  ],
+  "properties": {
+    "format": {
+      "const": "koa.manager.github-federation-registry/2.0"
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*$"
+    },
+    "source_repository": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9][A-Za-z0-9-]*$"
+    },
+    "source_revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "created_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "remote_checked": {
+      "type": "boolean"
+    },
+    "parent_registry_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "repositories": {
+      "type": "object",
+      "minProperties": 1,
+      "patternProperties": {
+        "^kristal-[a-z0-9][a-z0-9-]*$": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "baseline_commit",
+            "visibility",
+            "members"
+          ],
+          "properties": {
+            "baseline_commit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "visibility": {
+              "enum": [
+                "private",
+                "public"
+              ]
+            },
+            "members": {
+              "type": "object",
+              "minProperties": 1,
+              "maxProperties": 1,
+              "patternProperties": {
+                "^[a-z0-9][a-z0-9-]*$": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "tree",
+                    "state_ref",
+                    "surface_digest"
+                  ],
+                  "properties": {
+                    "tree": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{40}$"
+                    },
+                    "state_ref": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "surface_digest": {
+                      "type": "string",
+                      "pattern": "^sha256:[0-9a-f]{64}$"
+                    }
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "categories": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$"
+              }
+            },
+            "provenance": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "repository",
+                "commit"
+              ],
+              "properties": {
+                "repository": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9][A-Za-z0-9-]*$"
+                },
+                "commit": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "registry_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  }
+}
