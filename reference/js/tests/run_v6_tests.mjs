@@ -3,6 +3,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cloneJson } from '../src/jcs.mjs';
 import { stateIdentity, verifyKristalState, summarizeKristalState } from '../src/kristal_state.mjs';
+import { stateExchange } from '../src/state_exchange.mjs';
+import assert from 'node:assert/strict';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
 const fixture=JSON.parse(fs.readFileSync(path.resolve(here,'../../../examples/v6/kristal-state.example.json'),'utf8'));
@@ -39,5 +41,20 @@ test('high valuation does not force automatic',r.ok && highAuto.assertions[0].ac
 const tampered=cloneJson(fixture); tampered.assertions[0].statement.predicate='maintenance.requires_replacement';
 test('tamper breaks declared identity',!verifyKristalState(tampered,{requireIdentity:true}).ok);
 
+const exchange = JSON.parse(stateExchange(fixture));
+assert.deepEqual(exchange.state, fixture);
+assert.deepEqual(exchange.subjects, fixture.assertions.map(a => ({ iri: a.statement.subject.id })));
+assert.throws(() => stateExchange(tampered));
+for (const subject of [
+  { kind: 'item', value: 'urn:asset:pump-17' },
+  { kind: 'item', id: 'urn:asset:pump-17', value: 'ambiguous' },
+  { kind: 'item', id: 'relative-identity' },
+]) {
+  const changed = cloneJson(fixture);
+  changed.assertions[0].statement.subject = subject;
+  const { state_id, content_hash } = stateIdentity(changed);
+  assert.throws(() => stateExchange({ ...changed, state_id, content_hash }), /unambiguous/);
+}
+test('state exchange retains source and rejects ambiguous subjects', true);
 if(failed) process.exit(1);
 console.log('Kristal v6 reference tests: PASS');

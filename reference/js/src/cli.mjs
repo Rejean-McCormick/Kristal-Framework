@@ -9,6 +9,8 @@ import { verifyPortableVector } from './runtime_pack_portable.mjs';
 import { verifyReferentRegistry } from './referent_registry.mjs';
 import { verifyKnowledgeModelContract } from './knowledge_model_contract.mjs';
 import { stateIdentity, verifyKristalState, summarizeKristalState } from './kristal_state.mjs';
+import { stateExchange } from './state_exchange.mjs';
+import { canonicalize } from './jcs.mjs';
 import { readJson, printJson, unwrapVector } from './io.mjs';
 import { byteFingerprintFromFile, semanticFingerprint } from './v8/common.mjs';
 import { inspectArtifact, buildDataset } from './v8/reader.mjs';
@@ -66,6 +68,18 @@ export async function main(argv = process.argv.slice(2)) {
     case 'verify-state': {
       const file = requireArg(args, 0, 'Kristal State JSON');
       return resultExit(verifyKristalState(readJson(file), { requireIdentity: args.includes('--require-identity') }));
+    }
+    case 'export-state-exchange': {
+      const file = requireArg(args, 0, 'Validated Framework v6 state');
+      const bytes = fs.readFileSync(file);
+      if (bytes.length > 1048576) throw new Error('State source exceeds 1 MiB');
+      const raw = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+      const state = JSON.parse(raw);
+      if (raw.trim() !== JSON.stringify(state) && raw.trim() !== canonicalize(state)) {
+        throw new Error('Supply compact JSON with unique keys or canonical JSON');
+      }
+      process.stdout.write(stateExchange(state));
+      return;
     }
     case 'summarize-state': {
       const file = requireArg(args, 0, 'Kristal State JSON');
